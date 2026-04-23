@@ -2,23 +2,20 @@ import { trpc } from "@/lib/trpc";
 import { useState } from "react";
 import { Link } from "wouter";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
-  const [resetToken, setResetToken] = useState("");
-  const [step, setStep] = useState<"request" | "reset" | "done">("request");
+  const [step, setStep] = useState<"request" | "done">("request");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [resetToken, setResetToken] = useState("");
 
   const requestMutation = trpc.auth.requestPasswordReset.useMutation({
-    onSuccess: (data) => {
-      if (data.resetToken) {
-        setResetToken(data.resetToken);
-        setStep("reset");
-        toast.success("Token gerado! (Em produção seria enviado por e-mail)");
-      } else {
-        toast.success("Se o e-mail existir, você receberá as instruções.");
-      }
+    onSuccess: () => {
+      toast.success("Se o e-mail existir, você receberá as instruções de recuperação.");
+      setEmail("");
     },
     onError: () => toast.error("Erro ao solicitar redefinição."),
   });
@@ -49,6 +46,7 @@ export default function ForgotPassword() {
               <p className="text-muted-foreground text-sm mb-6">
                 Informe seu e-mail para receber as instruções de redefinição.
               </p>
+
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -56,104 +54,40 @@ export default function ForgotPassword() {
                 }}
                 className="space-y-4"
               >
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-1.5">E-mail</label>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="seu@email.com"
-                    required
-                    className="w-full bg-input border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition"
-                  />
-                </div>
-                <button
+                <Input
+                  type="email"
+                  placeholder="seu@email.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+                <Button
                   type="submit"
+                  className="w-full bg-primary hover:bg-primary/90"
                   disabled={requestMutation.isPending}
-                  className="w-full bg-primary text-primary-foreground font-semibold py-3 rounded-xl hover:opacity-90 transition disabled:opacity-50"
                 >
                   {requestMutation.isPending ? "Enviando..." : "Enviar instruções"}
-                </button>
+                </Button>
               </form>
-            </>
-          )}
 
-          {step === "reset" && (
-            <>
-              <h1 className="text-2xl font-bold text-foreground mb-1">Nova senha</h1>
-              <p className="text-muted-foreground text-sm mb-6">
-                Defina sua nova senha abaixo.
-              </p>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (newPassword !== confirmPassword) {
-                    toast.error("As senhas não coincidem.");
-                    return;
-                  }
-                  resetMutation.mutate({ token: resetToken, newPassword });
-                }}
-                className="space-y-4"
-              >
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-1.5">Nova senha</label>
-                  <input
-                    type="password"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="Mínimo 6 caracteres"
-                    required
-                    minLength={6}
-                    className="w-full bg-input border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-1.5">Confirmar senha</label>
-                  <input
-                    type="password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Repita a senha"
-                    required
-                    className="w-full bg-input border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={resetMutation.isPending}
-                  className="w-full bg-primary text-primary-foreground font-semibold py-3 rounded-xl hover:opacity-90 transition disabled:opacity-50"
-                >
-                  {resetMutation.isPending ? "Salvando..." : "Redefinir senha"}
-                </button>
-              </form>
+              <div className="mt-6 text-center text-sm">
+                <Link href="/login" className="text-primary hover:underline">
+                  Voltar ao login
+                </Link>
+              </div>
             </>
           )}
 
           {step === "done" && (
-            <div className="text-center py-4">
-              <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-              </div>
-              <h2 className="text-xl font-bold text-foreground mb-2">Senha redefinida!</h2>
-              <p className="text-muted-foreground text-sm mb-6">Sua senha foi atualizada com sucesso.</p>
-              <Link
-                href="/login"
-                className="inline-block bg-primary text-primary-foreground font-semibold py-3 px-8 rounded-xl hover:opacity-90 transition"
-              >
-                Fazer login
+            <>
+              <h1 className="text-2xl font-bold text-foreground mb-4">Sucesso!</h1>
+              <p className="text-muted-foreground mb-6">
+                Verifique seu e-mail para as instruções de redefinição de senha.
+              </p>
+              <Link href="/login">
+                <Button className="w-full bg-primary hover:bg-primary/90">Voltar ao login</Button>
               </Link>
-            </div>
-          )}
-
-          {step !== "done" && (
-            <p className="text-center text-sm text-muted-foreground mt-6">
-              Lembrou a senha?{" "}
-              <Link href="/login" className="text-primary font-medium hover:underline">
-                Voltar ao login
-              </Link>
-            </p>
+            </>
           )}
         </div>
       </div>

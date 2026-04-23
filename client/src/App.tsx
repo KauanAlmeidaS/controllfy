@@ -13,6 +13,8 @@ import Income from "./pages/Income";
 import Expenses from "./pages/Expenses";
 import Categories from "./pages/Categories";
 import Reports from "./pages/Reports";
+import HowToUse from "./pages/HowToUse";
+import About from "./pages/About";
 
 function Router() {
   return (
@@ -27,6 +29,8 @@ function Router() {
       <Route path="/categories" component={Categories} />
       <Route path="/reports" component={Reports} />
       <Route path="/404" component={NotFound} />
+      <Route path="/how-to-use" component={HowToUse} />
+      <Route path="/about" component={About} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -35,7 +39,7 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="dark">
+      <ThemeProvider defaultTheme="dark" switchable>
         <TooltipProvider>
           <Toaster
             theme="dark"

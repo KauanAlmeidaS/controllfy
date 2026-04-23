@@ -50,3 +50,14 @@
 ## Qualidade
 - [x] Testes vitest para routers principais (9 testes passando)
 - [x] Checkpoint final
+
+
+## Melhorias v1.1
+- [x] Edição de entradas e saídas (update transaction)
+- [x] Aumentar tamanho da logo em todos os lugares
+- [x] Adicionar mais animações ao site (transições, fade-in, etc)
+- [x] Seção "Como usar?" no nav com guia didático
+- [x] Seção "Sobre o app" com descrição, objetivo, especificações e contatos do dev
+- [x] Exportação PDF detalhada de relatórios (com tabelas, gráficos)
+- [x] Toggle de tema claro/escuro no nav
+- [x] Integração Resend para recuperação de senha por e-mail

@@ -231,6 +231,21 @@ export async function createTransaction(data: InsertTransaction): Promise<Transa
   return result[0];
 }
 
+export async function updateTransaction(id: number, userId: number, data: Partial<InsertTransaction>): Promise<Transaction | undefined> {
+  const db = await getDb();
+  if (!db) throw new Error("DB unavailable");
+  await db
+    .update(transactions)
+    .set(data)
+    .where(and(eq(transactions.id, id), eq(transactions.userId, userId)));
+  const result = await db
+    .select()
+    .from(transactions)
+    .where(eq(transactions.id, id))
+    .limit(1);
+  return result[0];
+}
+
 export async function deleteTransaction(id: number, userId: number) {
   const db = await getDb();
   if (!db) throw new Error("DB unavailable");

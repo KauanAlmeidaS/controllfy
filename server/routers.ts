@@ -24,6 +24,7 @@ import {
   getUserByEmail,
   getUserById,
   markTokenUsed,
+  updateTransaction,
   updateUserPassword,
 } from "./db";
 
@@ -77,7 +78,6 @@ const authRouter = router({
     ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
     return { success: true } as const;
   }),
-
   requestPasswordReset: publicProcedure
     .input(z.object({ email: z.string().email() }))
     .mutation(async ({ input }) => {
@@ -87,8 +87,11 @@ const authRouter = router({
       const token = nanoid(32);
       const expiresAt = new Date(Date.now() + 1000 * 60 * 60); // 1 hour
       await createPasswordResetToken(user.id, token, expiresAt);
-      // In production, send email. For demo, return token directly.
-      return { success: true, resetToken: token };
+      // Send email with reset link
+      const resetLink = `${process.env.VITE_FRONTEND_URL || "http://localhost:5173"}/reset-password?token=${token}`;
+      const { sendPasswordResetEmail } = await import("./_core/email");
+      await sendPasswordResetEmail(user.email || input.email, resetLink);
+      return { success: true };
     }),
 
   resetPassword: publicProcedure
@@ -190,6 +193,28 @@ const transactionsRouter = router({
       });
     }),
 
+
+  update: protectedProcedure
+    .input(
+      z.object({
+        id: z.number(),
+        amount: z.number().positive().optional(),
+        date: z.number().optional(),
+        categoryId: z.number().optional(),
+        description: z.string().optional(),
+        expenseType: z.enum(["fixed", "variable"]).optional(),
+      })
+    )
+    .mutation(async ({ input, ctx }) => {
+      const { id, ...updateData } = input;
+      const data: Record<string, unknown> = {};
+      if (updateData.amount !== undefined) data.amount = updateData.amount.toFixed(2);
+      if (updateData.date !== undefined) data.date = new Date(updateData.date);
+      if (updateData.categoryId !== undefined) data.categoryId = updateData.categoryId;
+      if (updateData.description !== undefined) data.description = updateData.description;
+      if (updateData.expenseType !== undefined) data.expenseType = updateData.expenseType;
+      return updateTransaction(id, ctx.user.id, data);
+    }),
   delete: protectedProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ input, ctx }) => {
