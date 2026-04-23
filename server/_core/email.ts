@@ -5,7 +5,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 export async function sendPasswordResetEmail(email: string, resetLink: string): Promise<boolean> {
   try {
     const result = await resend.emails.send({
-      from: "noreply@controllfy.com",
+      from: "onboarding@resend.dev", // Use domínio padrão do Resend para testes. Depois adicione seu domínio verificado.
       to: email,
       subject: "Recuperação de Senha — Controllfy",
       html: `

@@ -109,11 +109,18 @@ export default function Dashboard() {
   const evolutionQuery = trpc.dashboard.evolution.useQuery({ year });
   const distributionQuery = trpc.dashboard.categoryDistribution.useQuery({ month, year });
   const insightsQuery = trpc.dashboard.insights.useQuery({ month, year });
+  const comparisonQuery = trpc.dashboard.monthComparison.useQuery({ month, year });
 
   const kpis = kpisQuery.data ?? { income: 0, expense: 0, profit: 0 };
   const evolution = evolutionQuery.data ?? [];
   const distribution = distributionQuery.data ?? [];
   const insights = insightsQuery.data ?? [];
+  const comparison = comparisonQuery.data ?? { current: { income: 0, expense: 0, profit: 0 }, previous: { income: 0, expense: 0, profit: 0 } };
+
+  const calcChange = (current: number, previous: number) => {
+    if (previous === 0) return current > 0 ? 100 : 0;
+    return ((current - previous) / previous) * 100;
+  };
 
   const years = useMemo(() => {
     const y = [];
@@ -151,6 +158,40 @@ export default function Dashboard() {
                   <option key={y} value={y}>{y}</option>
                 ))}
               </select>
+            </div>
+          </div>
+
+          {/* Month Comparison */}
+          <div className="bg-card border border-border rounded-2xl p-6">
+            <h2 className="text-lg font-bold text-foreground mb-4">Comparativo com Mês Anterior</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="space-y-2">
+                <p className="text-sm text-muted-foreground">Receita</p>
+                <div className="flex items-end gap-2">
+                  <span className="text-xl font-bold text-primary">{formatCurrency(comparison.current.income)}</span>
+                  <span className={`text-sm font-semibold ${calcChange(comparison.current.income, comparison.previous.income) >= 0 ? "text-green-500" : "text-red-500"}`}>
+                    {calcChange(comparison.current.income, comparison.previous.income) >= 0 ? "↑" : "↓"} {Math.abs(calcChange(comparison.current.income, comparison.previous.income)).toFixed(1)}%
+                  </span>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <p className="text-sm text-muted-foreground">Despesa</p>
+                <div className="flex items-end gap-2">
+                  <span className="text-xl font-bold text-destructive">{formatCurrency(comparison.current.expense)}</span>
+                  <span className={`text-sm font-semibold ${calcChange(comparison.current.expense, comparison.previous.expense) <= 0 ? "text-green-500" : "text-red-500"}`}>
+                    {calcChange(comparison.current.expense, comparison.previous.expense) <= 0 ? "↓" : "↑"} {Math.abs(calcChange(comparison.current.expense, comparison.previous.expense)).toFixed(1)}%
+                  </span>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <p className="text-sm text-muted-foreground">Lucro</p>
+                <div className="flex items-end gap-2">
+                  <span className="text-xl font-bold text-blue-500">{formatCurrency(comparison.current.profit)}</span>
+                  <span className={`text-sm font-semibold ${calcChange(comparison.current.profit, comparison.previous.profit) >= 0 ? "text-green-500" : "text-red-500"}`}>
+                    {calcChange(comparison.current.profit, comparison.previous.profit) >= 0 ? "↑" : "↓"} {Math.abs(calcChange(comparison.current.profit, comparison.previous.profit)).toFixed(1)}%
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 

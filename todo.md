@@ -61,3 +61,11 @@
 - [x] Exportação PDF detalhada de relatórios (com tabelas, gráficos)
 - [x] Toggle de tema claro/escuro no nav
 - [x] Integração Resend para recuperação de senha por e-mail
+
+
+## Correções e Melhorias v1.2
+- [x] Configurar Resend corretamente (domínio verificado, testar envio)
+- [x] Mover "Esqueci minha senha" para baixo do campo de senha no login
+- [x] Adicionar botão de tema claro/escuro visível no nav (acima de Dashboard)
+- [x] Adicionar alertas de senha incorreta na autenticação
+- [x] Criar comparativo de desempenho entre meses no dashboard

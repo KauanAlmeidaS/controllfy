@@ -114,6 +114,31 @@ export default function AppLayout({ children }: AppLayoutProps) {
           />
         </div>
 
+        {/* Theme Toggle */}
+        <div className="px-4 py-3 border-b border-sidebar-border">
+          <button
+            onClick={toggleTheme}
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-all"
+            title={`Mudar para modo ${theme === "dark" ? "claro" : "escuro"}`}
+          >
+            {theme === "dark" ? (
+              <>
+                <svg className="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 3v1m0 16v1m9-9h-1m-16 0H1m15.364 1.636l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                Modo Claro
+              </>
+            ) : (
+              <>
+                <svg className="w-5 h-5 text-slate-400" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+                Modo Escuro
+              </>
+            )}
+          </button>
+        </div>
+
         {/* Navigation */}
         <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
           {navItems.map((item) => {

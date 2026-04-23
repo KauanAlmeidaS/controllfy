@@ -61,11 +61,11 @@ const authRouter = router({
     .mutation(async ({ input, ctx }) => {
       const user = await getUserByEmail(input.email);
       if (!user || !user.passwordHash) {
-        throw new TRPCError({ code: "UNAUTHORIZED", message: "E-mail ou senha incorretos." });
+        throw new TRPCError({ code: "UNAUTHORIZED", message: "E-mail não encontrado. Verifique ou crie uma nova conta." });
       }
       const valid = await bcrypt.compare(input.password, user.passwordHash);
       if (!valid) {
-        throw new TRPCError({ code: "UNAUTHORIZED", message: "E-mail ou senha incorretos." });
+        throw new TRPCError({ code: "UNAUTHORIZED", message: "Senha incorreta. Tente novamente." });
       }
       const token = await createJwtToken({ userId: user.id, openId: user.openId, name: user.name || "user" });
       const cookieOptions = getSessionCookieOptions(ctx.req);
@@ -244,7 +244,23 @@ const dashboardRouter = router({
       return getCategoryDistribution(ctx.user.id, input.month, input.year);
     }),
 
-  insights: protectedProcedure
+    monthComparison: protectedProcedure
+    .input(z.object({ month: z.number().min(1).max(12), year: z.number() }))
+    .query(async ({ input, ctx }) => {
+      const currentMonth = await getMonthlyKPIs(ctx.user.id, input.month, input.year);
+      let previousMonthNum = input.month - 1;
+      let previousYear = input.year;
+      if (previousMonthNum < 1) {
+        previousMonthNum = 12;
+        previousYear = input.year - 1;
+      }
+      const previousMonth = await getMonthlyKPIs(ctx.user.id, previousMonthNum, previousYear);
+      return {
+        current: { month: input.month, year: input.year, ...currentMonth },
+        previous: { month: previousMonthNum, year: previousYear, ...previousMonth },
+      };
+    }),
+insights: protectedProcedure
     .input(z.object({ month: z.number().min(1).max(12), year: z.number() }))
     .query(async ({ input, ctx }) => {
       return getInsights(ctx.user.id, input.month, input.year);

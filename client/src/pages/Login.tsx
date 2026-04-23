@@ -12,10 +12,17 @@ export default function Login() {
   const loginMutation = trpc.auth.login.useMutation({
     onSuccess: () => {
       utils.auth.me.invalidate();
+      toast.success("Login realizado com sucesso!");
       setLocation("/dashboard");
     },
     onError: (err) => {
-      toast.error(err.message || "Erro ao fazer login.");
+      if (err.message.includes("não encontrado")) {
+        toast.error("E-mail não encontrado. Verifique ou crie uma nova conta.");
+      } else if (err.message.includes("incorreta")) {
+        toast.error("Senha incorreta. Tente novamente.");
+      } else {
+        toast.error(err.message || "Erro ao fazer login.");
+      }
     },
   });
 
@@ -54,12 +61,7 @@ export default function Login() {
               />
             </div>
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-sm font-medium text-foreground">Senha</label>
-                <Link href="/forgot-password" className="text-xs text-primary hover:underline">
-                  Esqueci minha senha
-                </Link>
-              </div>
+              <label className="block text-sm font-medium text-foreground mb-1.5">Senha</label>
               <input
                 type="password"
                 value={password}
@@ -68,6 +70,9 @@ export default function Login() {
                 required
                 className="w-full bg-input border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition"
               />
+              <Link href="/forgot-password" className="text-xs text-primary hover:underline mt-2 inline-block">
+                Esqueci minha senha
+              </Link>
             </div>
 
             <button
