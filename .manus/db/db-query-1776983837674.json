@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO `categories` (`userId`, `name`, `color`, `isDefault`) VALUES\n(NULL, 'Alimentação', '#FF6B6B', true),\n(NULL, 'Fornecedor', '#4ECDC4', true),\n(NULL, 'Aluguel', '#45B7D1', true),\n(NULL, 'Marketing', '#96CEB4', true),\n(NULL, 'Salário', '#00C853', true),\n(NULL, 'Serviços', '#FFE66D', true),\n(NULL, 'Outros', '#A8A8A8', true)",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3bYWHgkZae3wFvp.root --database CnksxNAVRv5WenxZYQp5Hv --execute INSERT INTO `categories` (`userId`, `name`, `color`, `isDefault`) VALUES\n(NULL, 'Alimentação', '#FF6B6B', true),\n(NULL, 'Fornecedor', '#4ECDC4', true),\n(NULL, 'Aluguel', '#45B7D1', true),\n(NULL, 'Marketing', '#96CEB4', true),\n(NULL, 'Salário', '#00C853', true),\n(NULL, 'Serviços', '#FFE66D', true),\n(NULL, 'Outros', '#A8A8A8', true)",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 67
+}

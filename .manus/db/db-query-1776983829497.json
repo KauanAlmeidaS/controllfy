@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE `transactions` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`userId` int NOT NULL,\n\t`type` enum('income','expense') NOT NULL,\n\t`amount` decimal(12,2) NOT NULL,\n\t`date` timestamp NOT NULL,\n\t`categoryId` int,\n\t`description` varchar(500),\n\t`expenseType` enum('fixed','variable'),\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n\tCONSTRAINT `transactions_id` PRIMARY KEY(`id`)\n)",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3bYWHgkZae3wFvp.root --database CnksxNAVRv5WenxZYQp5Hv --execute CREATE TABLE `transactions` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`userId` int NOT NULL,\n\t`type` enum('income','expense') NOT NULL,\n\t`amount` decimal(12,2) NOT NULL,\n\t`date` timestamp NOT NULL,\n\t`categoryId` int,\n\t`description` varchar(500),\n\t`expenseType` enum('fixed','variable'),\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n\tCONSTRAINT `transactions_id` PRIMARY KEY(`id`)\n)",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 143
+}
