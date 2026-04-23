@@ -1,6 +1,5 @@
 import { useControllfyAuth } from "@/hooks/useControllfy";
 import { useState } from "react";
-import { useTheme } from "@/contexts/ThemeContext";
 import { Link, useLocation } from "wouter";
 
 
@@ -76,7 +75,6 @@ interface AppLayoutProps {
 
 export default function AppLayout({ children }: AppLayoutProps) {
   const [location] = useLocation();
-  const { theme, toggleTheme } = useTheme();
   const { user, logout, isLoggingOut } = useControllfyAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -112,31 +110,6 @@ export default function AppLayout({ children }: AppLayoutProps) {
             alt="Controllfy"
             className="h-16 object-contain"
           />
-        </div>
-
-        {/* Theme Toggle */}
-        <div className="px-4 py-3 border-b border-sidebar-border">
-          <button
-            onClick={toggleTheme}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-all"
-            title={`Mudar para modo ${theme === "dark" ? "claro" : "escuro"}`}
-          >
-            {theme === "dark" ? (
-              <>
-                <svg className="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 3v1m0 16v1m9-9h-1m-16 0H1m15.364 1.636l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-                Modo Claro
-              </>
-            ) : (
-              <>
-                <svg className="w-5 h-5 text-slate-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                </svg>
-                Modo Escuro
-              </>
-            )}
-          </button>
         </div>
 
         {/* Navigation */}
@@ -207,21 +180,6 @@ export default function AppLayout({ children }: AppLayoutProps) {
             alt="Controllfy"
             className="h-12 object-contain"
           />
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-lg hover:bg-sidebar/50 transition-colors"
-            title={`Mudar para modo ${theme === "dark" ? "claro" : "escuro"}`}
-          >
-            {theme === "dark" ? (
-              <svg className="w-6 h-6 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 3v1m0 16v1m9-9h-1m-16 0H1m15.364 1.636l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
-            ) : (
-              <svg className="w-6 h-6 text-slate-400" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            )}
-          </button>
         </header>
 
         {/* Page content */}

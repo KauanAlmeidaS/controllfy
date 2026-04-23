@@ -70,9 +70,6 @@ export default function Login() {
                 required
                 className="w-full bg-input border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition"
               />
-              <Link href="/forgot-password" className="text-xs text-primary hover:underline mt-2 inline-block">
-                Esqueci minha senha
-              </Link>
             </div>
 
             <button

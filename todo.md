@@ -69,3 +69,8 @@
 - [x] Adicionar botão de tema claro/escuro visível no nav (acima de Dashboard)
 - [x] Adicionar alertas de senha incorreta na autenticação
 - [x] Criar comparativo de desempenho entre meses no dashboard
+
+## Remoções v1.3
+- [x] Remover link "Esqueci minha senha" da página de login
+- [x] Remover botão de tema claro/escuro do nav
+- [x] Remover toda a lógica de alternância de tema
