@@ -74,3 +74,11 @@
 - [x] Remover link "Esqueci minha senha" da página de login
 - [x] Remover botão de tema claro/escuro do nav
 - [x] Remover toda a lógica de alternância de tema
+
+
+## Validações de Cadastro v1.4
+- [x] Validação de força de senha (mín 8 chars, maiúsculas, minúsculas, números, símbolos)
+- [x] Confirmação de senha no cadastro
+- [x] Validação de e-mail (formato correto, não duplicado)
+- [x] Mensagens de erro claras e em tempo real
+- [x] Indicador visual de força de senha
